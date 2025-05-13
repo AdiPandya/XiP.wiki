@@ -45,6 +45,29 @@ Set as attributes on the `XSPECInteractivePlot` instance after initialization:
   - `'src_bkg'`: Simultaneous source and background
 - **`energy_range`**: Tuple specifying the energy range (in keV) for analysis (e.g., `(0.2, 8.0)`).
 
+## Example Usage
+```python
+from XiP import XSPECInteractivePlot
+
+# Data configuration
+data_config = {
+    'Dir': 'Data/',
+    'src_file': 'SRC_spec820_SourceSpec_00001_corr.fits',
+    'bkg_file': 'BKG_spec820_SourceSpec_00001_corr.fits',
+    'fwc_data': 'TM8_FWC_c010_mod_customized_src.dat',
+}
+
+# Model configuration
+model_config = {
+    'model_name': 'TBabs*(vapec+powerlaw)|constant*(apec+TBabs(apec+apec+powerlaw))',
+    'param_defaults': [0.55, 0.1, 1, 1, 1, 1, (0.112061, -1), ...],
+}
+
+# Initialize and run
+plotter = XSPECInteractivePlot(data_config, model_config, xspec_type='src_bkg', energy_range=(0.2, 8.0))
+plotter.run()
+```
+
 ## Internal Parameters (`self.*` attributes in `XSPECInteractivePlot`)
 
 The `XSPECInteractivePlot` class maintains several internal attributes to manage data, models, and plotting state. Here is a list and description of the most important ones:
@@ -122,37 +145,13 @@ The `XSPECInteractivePlot` class maintains several internal attributes to manage
 | `self.sliders`           | List of ipywidgets sliders for parameter control. |
 
 
-### 8. Fit Statistics
+### 7. Fit Statistics
 | Attribute                | Description |
 |--------------------------|-------------|
 | `self.C`                 | Fit statistic (C-statistic). |
 | `self.dof`               | Degrees of freedom for the fit. |
 
-
 These attributes are managed internally and updated as you interact with the plot, change parameters, or re-fit the model.
-
-## Example Usage
-```python
-from XiP import XSPECInteractivePlot
-
-# Data configuration
-data_config = {
-    'Dir': 'Data/',
-    'src_file': 'SRC_spec820_SourceSpec_00001_corr.fits',
-    'bkg_file': 'BKG_spec820_SourceSpec_00001_corr.fits',
-    'fwc_data': 'TM8_FWC_c010_mod_customized_src.dat',
-}
-
-# Model configuration
-model_config = {
-    'model_name': 'TBabs*(vapec+powerlaw)|constant*(apec+TBabs(apec+apec+powerlaw))',
-    'param_defaults': [0.55, 0.1, 1, 1, 1, 1, (0.112061, -1), ...],
-}
-
-# Initialize and run
-plotter = XSPECInteractivePlot(data_config, model_config, xspec_type='src_bkg', energy_range=(0.2, 8.0))
-plotter.run()
-```
 
 ## Further Reading
 - See the [XiP_demo.ipynb](XiP_demo.ipynb) notebook for a step-by-step guide and more advanced usage examples.
